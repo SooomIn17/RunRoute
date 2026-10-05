@@ -10,6 +10,17 @@ import MapView, {
 
 const KAKAO_REST_API_KEY = process.env.EXPO_PUBLIC_KAKAO_REST_API_KEY;
 
+
+const COLORS = {
+  primary: "#2E7D32",
+  text: "#111111",
+  subText: "#666666",
+  border: "#E5E5E5",
+  background: "#FFFFFF",
+  softBackground: "#F7F7F7",
+  danger: "#C62828",
+};
+
 // 지도 좌표 타입 정의
 type Coordinate = {
   latitude: number;
@@ -487,7 +498,9 @@ export default function HomeScreen(){
         {/*선택한 경유지*/}       
         {points.map((point, index) => {
           const isStart = index === 0;
-          const isEnd = index === points.length - 1;
+          const isEnd = 
+            points.length > 1 &&
+            index === points.length - 1;
           const isMoving = movingWaypointIndex === index;
 
           return (
@@ -650,7 +663,10 @@ export default function HomeScreen(){
             <View style={styles.savedRoutesHeader}>
               <Text style={styles.savedRoutesTitle}>Saved Routes</Text>
 
-              <TouchableOpacity onPress={() => setShowSavedRoutes(false)}>
+              <TouchableOpacity 
+                style={styles.closeButton} 
+                onPress={() => setShowSavedRoutes(false)}
+              >
                 <Text style={styles.closeButtonText}>Close</Text>
               </TouchableOpacity>
             </View>
@@ -714,24 +730,37 @@ const styles = StyleSheet.create({
     top: 250,
     left: 20,
     right: 20,
-    backgroundColor: "white",
+    
+    backgroundColor: "#EEF4FF",
+    borderWidth: 1,
+    borderColor: "#B8CCF5",
+
     paddingVertical: 12,
     paddingHorizontal: 16,
     borderRadius: 14,
     alignItems: "center",
     zIndex: 100,
-    elevation: 10,
+
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 6,
   },
 
   moveWaypointBannerText: {
     fontSize: 15,
     fontWeight: "700",
+    color:"#1565C0",
   },
 
   moveWaypointBannerSubText: {
-    marginTop: 2,
+    marginTop: 3,
     fontSize: 12,
-    color: "#666",
+    color: COLORS.subText,
   },
 
   distanceBox: {
@@ -739,34 +768,44 @@ const styles = StyleSheet.create({
     top: 60,
     left: 20,
     right: 20,
-    backgroundColor: "white",
+    backgroundColor: COLORS.background,
     padding: 16,
     borderRadius: 16,
     alignItems: "center",
+    
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 3,
+    },
+    shadowOpacity: 0.12,
+    shadowRadius: 8,
     elevation: 5,
   },
 
   summaryTitle: {
     fontSize: 14,
     fontWeight: "600",
+    color: COLORS.subText,
   },
 
   distanceValue: {
     marginTop: 4,
-    fontSize: 28,
+    fontSize: 30,
     fontWeight: "700",
+    color: COLORS.text,
   },
 
   waypointText: {
     marginTop: 6,
     fontSize: 13,
-    color: "#666",
+    color: COLORS.subText,
   },
 
   divider: {
     width: "100%",
     height: 1,
-    backgroundColor: "#eee",
+    backgroundColor: COLORS.border,
     marginVertical: 12,
   },
 
@@ -797,26 +836,35 @@ const styles = StyleSheet.create({
   },
 
   primaryButton: {
-    backgroundColor: "#111",
+    backgroundColor: COLORS.primary,
     paddingVertical: 16,
     borderRadius: 16,
     alignItems: "center",
+
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.15,
+    shadowRadius: 4,
+
     elevation: 5,
   },
 
   primaryButtonText: {
-    color: "white",
+    color: COLORS.background,
     fontSize: 17,
     fontWeight: "700",
   },
 
   secondaryFullButton: {
-    backgroundColor: "white",
+    backgroundColor: COLORS.background,
     paddingVertical: 13,
     borderRadius: 14,
     alignItems: "center",
     borderWidth: 1,
-    borderColor: "#ddd",
+    borderColor: COLORS.border,
   },
 
   secondaryFullButtonText: {
@@ -826,13 +874,12 @@ const styles = StyleSheet.create({
 
   secondaryButton: {
     flex: 1,
-    backgroundColor: "white",
+    backgroundColor: COLORS.background,
     paddingVertical: 14,
     borderRadius: 14,
     alignItems: "center",
     borderWidth: 1,
-    borderColor: "#ddd",
-    elevation: 3,
+    borderColor: COLORS.border,
   },
 
   secondaryButtonText: {
@@ -842,7 +889,7 @@ const styles = StyleSheet.create({
 
   tertiaryButton: {
     flex: 1,
-    backgroundColor: "#f5f5f5",
+    backgroundColor: COLORS.softBackground,
     paddingVertical: 12,
     borderRadius: 12,
     alignItems: "center",
@@ -903,9 +950,18 @@ const styles = StyleSheet.create({
     left: 20,
     right: 20,
     bottom: 180,
-    backgroundColor: "white",
+    backgroundColor: COLORS.background,
     borderRadius: 16,
     padding: 16,
+
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.16,
+    shadowRadius: 10,
+
     elevation: 8,
   },
 
@@ -917,21 +973,31 @@ const styles = StyleSheet.create({
   },
 
   savedRoutesTitle: {
-    fontSize: 20,
+    fontSize: 22,
     fontWeight: "700",
+    color: COLORS.text,
+  },
+
+  closeButton: {
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 10,
+    backgroundColor: COLORS.softBackground,
   },
 
   closeButtonText: {
-    fontSize: 15,
+    fontSize: 14,
     fontWeight: "600",
+    color: COLORS.text,
   },
 
   savedRouteItem: {
     flexDirection: "row",
     alignItems: "center",
-    borderBottomWidth: 1,
-    borderBottomColor: "#eee",
     paddingVertical: 12,
+    paddingHorizontal: 10,
+    borderRadius: 12,
+    marginBottom: 6,
   },
 
   savedRouteContent: {
@@ -939,34 +1005,40 @@ const styles = StyleSheet.create({
   },
 
   selectedRouteItem: {
-    backgroundColor: "#f0f0f0",
-    borderRadius: 10,
-    paddingHorizontal: 10,
+    backgroundColor: "#E8F5E9",
+    borderWidth: 1,
+    borderColor: COLORS.primary,
   },
 
   deleteButton: {
-    paddingVertical: 8,
+    paddingVertical: 7,
     paddingHorizontal: 10,
+    borderRadius: 10,
+    backgroundColor: "#FFF1F1",
   },
 
   deleteButtonText: {
-    fontSize: 14,
+    color: COLORS.danger,
+    fontSize: 13,
     fontWeight: "600",
   },
 
   routeActionButtons: {
     flexDirection: "row",
-    gap: 8,
+    gap: 6,
   },
 
   editButton: {
     paddingHorizontal: 10,
-    paddingVertical: 8,
+    paddingVertical: 7,
+    borderRadius: 10,
+    backgroundColor: COLORS.softBackground,
   },
 
   editButtonText: {
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: "600",
+    color: COLORS.text,
   },
 
   savedRouteName: {
@@ -998,25 +1070,31 @@ const styles = StyleSheet.create({
   },
 
   customMarker: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    backgroundColor: "white",
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: COLORS.background,
     borderWidth: 2,
-    borderColor: "#777",
+    borderColor: COLORS.border,
     alignItems: "center",
     justifyContent: "center",
+
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
     elevation: 4,
   },
 
   startMarker: {
-    borderColor: "#2E7D32",
+    borderColor: COLORS.primary,
     backgroundColor: "#E8F5E9",
   },
 
   endMarker: {
-    borderColor: "#C62828",
-    backgroundColor: "#FFEBEE"
+    borderColor: COLORS.danger,
+    backgroundColor: "#FFF1F1",
   },
 
   movingMarker: {
@@ -1025,7 +1103,8 @@ const styles = StyleSheet.create({
   },
 
   markerText: {
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: "700",
+    color: COLORS.text,
   },
 });
