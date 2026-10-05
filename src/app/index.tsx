@@ -427,6 +427,47 @@ export default function HomeScreen(){
     });
   };
 
+  // 코스 이름 수정
+  const renameRoute = (route: SavedRoute) => {
+    Alert.prompt(
+      "Rename Route", 
+      "Enter a new route name",
+      [
+        {
+          text:"Cancel",
+          style:"cancel",
+        },
+        {
+          text:"Save",
+          onPress: async (newName?: string) => {
+            const trimmedName = newName?.trim();
+
+            if (!trimmedName) {
+              return;
+            }
+
+            try {
+              const updatedRoutes = savedRoutes.map((savedRoute) =>
+                savedRoute.id === route.id
+                  ? {...savedRoute, name: trimmedName}
+                  : savedRoute
+              );
+
+              await AsyncStorage.setItem(
+                "savedRoutes",
+                JSON.stringify(updatedRoutes)
+              );
+
+              setSavedRoutes(updatedRoutes);
+            } catch (error) {
+              console.log("Failed to rename route:", error);
+            }
+          }
+        }
+      ]
+    )
+  }
+
   // UI
   return (
     <View style={styles.container}>
@@ -633,12 +674,21 @@ export default function HomeScreen(){
                   <Text style={styles.savedRouteInfo}>{route.distance.toFixed(2)} km</Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity
-                  style={styles.deleteButton}
-                  onPress={() => deleteRoute(route.id)}
-                >
-                  <Text style={styles.deleteButtonText}>Delete</Text>
-                </TouchableOpacity> 
+                <View style={styles.routeActionButtons}>
+                  <TouchableOpacity
+                    style={styles.editButton}
+                    onPress={() => renameRoute(route)}
+                  >
+                    <Text style={styles.editButtonText}>Edit</Text>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    style={styles.deleteButton}
+                    onPress={() => deleteRoute(route.id)}
+                  >
+                    <Text style={styles.deleteButtonText}>Delete</Text>
+                  </TouchableOpacity>
+                </View>
               </View>
             ))
           )}
@@ -900,6 +950,21 @@ const styles = StyleSheet.create({
   },
 
   deleteButtonText: {
+    fontSize: 14,
+    fontWeight: "600",
+  },
+
+  routeActionButtons: {
+    flexDirection: "row",
+    gap: 8,
+  },
+
+  editButton: {
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+  },
+
+  editButtonText: {
     fontSize: 14,
     fontWeight: "600",
   },
