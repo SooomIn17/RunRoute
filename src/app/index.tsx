@@ -727,7 +727,7 @@ const styles = StyleSheet.create({
 
   moveWaypointBanner: {
     position: "absolute",
-    top: 250,
+    top: 275,
     left: 20,
     right: 20,
     
